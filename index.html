@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz cumpleaños, Yoss — Para Jocelyn Romero Valencia</title>
+  <meta name="description" content="Arte tipográfico interactivo en más de 100 idiomas celebrando los 20 años de Jocelyn Romero Valencia (Yoss)." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 50% 45%, #0f152c 0%, #070914 82%);
+      --text-main: #f5f7ff;
+      --text-muted: rgba(245, 247, 255, 0.72);
+      --text-subtle: rgba(245, 247, 255, 0.48);
+      --accent-gold: #f4d58d;
+      --accent-gold-soft: #fff3d6;
+      --accent-rose: #f2a6b3;
+      --glass-bg: rgba(11, 15, 32, 0.74);
+      --glass-border: rgba(244, 213, 141, 0.26);
+      --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.55);
+      --intro-bg: rgba(7, 9, 20, 0.94);
+      --modal-backdrop: rgba(4, 6, 14, 0.82);
+      --btn-hover-bg: rgba(255, 255, 255, 0.09);
+      --card-front-bg: linear-gradient(145deg, rgba(244, 213, 141, 0.13), rgba(15, 21, 44, 0.82));
+      --card-back-bg: linear-gradient(145deg, rgba(242, 166, 179, 0.2), rgba(15, 21, 44, 0.95));
+      --title-glow: 0 0 22px rgba(244, 213, 141, 0.35), 0 0 42px rgba(242, 166, 179, 0.18);
+    }
+
+    body.day-mode {
+      --bg-grad: linear-gradient(180deg, #b8dcff 0%, #cfe8ff 42%, #e8f4ff 100%);
+      --text-main: #12264a;
+      --text-muted: rgba(18, 38, 74, 0.78);
+      --text-subtle: rgba(18, 38, 74, 0.55);
+      --accent-gold: #a86408;
+      --accent-gold-soft: #1e4b8f;
+      --accent-rose: #b3395b;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-border: rgba(30, 75, 143, 0.22);
+      --glass-shadow: 0 10px 30px rgba(18, 38, 74, 0.12);
+      --intro-bg: rgba(224, 240, 255, 0.92);
+      --modal-backdrop: rgba(18, 38, 74, 0.42);
+      --btn-hover-bg: rgba(30, 75, 143, 0.1);
+      --card-front-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(207, 232, 255, 0.75));
+      --card-back-bg: linear-gradient(145deg, rgba(255, 241, 245, 0.96), rgba(232, 244, 255, 0.96));
+      --title-glow: 0 2px 16px rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+      touch-action: none;
+      transition: background 0.5s ease, color 0.35s ease;
+    }
+
+    .font-serif-hero { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-display { font-family: 'Cinzel', Georgia, serif; }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    }
+
+    .title-glow { text-shadow: var(--title-glow); }
+
+    .hero-header-title {
+      text-shadow: 0 0 26px rgba(244, 213, 141, 0.48), 0 0 54px rgba(242, 166, 179, 0.28);
+    }
+
+    body.day-mode .hero-header-title {
+      color: #0f2550;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.95), 0 0 28px rgba(251, 191, 36, 0.28);
+    }
+
+    #themeFlash {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    .text-main { color: var(--text-main); }
+    .text-muted { color: var(--text-muted); }
+    .text-subtle { color: var(--text-subtle); }
+    .text-gold { color: var(--accent-gold); }
+    .text-gold-soft { color: var(--accent-gold-soft); }
+    .text-rose { color: var(--accent-rose); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.2), rgba(242, 166, 179, 0.16));
+      border: 1px solid rgba(244, 213, 141, 0.62);
+      color: var(--accent-gold-soft);
+      box-shadow: 0 0 28px rgba(244, 213, 141, 0.18), inset 0 0 12px rgba(255, 255, 255, 0.06);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.day-mode .btn-gold {
+      background: linear-gradient(135deg, rgba(30, 75, 143, 0.12), rgba(179, 57, 91, 0.1));
+      border-color: rgba(30, 75, 143, 0.45);
+      color: #12264a;
+      box-shadow: 0 8px 24px rgba(30, 75, 143, 0.16);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 34px rgba(244, 213, 141, 0.32);
+    }
+
+    .btn-gold:active { transform: scale(0.98); }
+
+    .nav-btn {
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: var(--btn-hover-bg);
+    }
+
+    .nav-btn.active {
+      color: var(--accent-gold-soft);
+      background: rgba(244, 213, 141, 0.16);
+      border-color: rgba(244, 213, 141, 0.48);
+    }
+
+    body.day-mode .nav-btn.active {
+      color: #12264a;
+      background: rgba(30, 75, 143, 0.14);
+      border-color: rgba(30, 75, 143, 0.42);
+    }
+
+    .reason-card {
+      perspective: 900px;
+      height: 118px;
+      cursor: pointer;
+    }
+
+    .reason-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .reason-card.flipped .reason-inner { transform: rotateY(180deg); }
+
+    .reason-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .reason-front {
+      background: var(--card-front-bg);
+      border: 1px solid var(--glass-border);
+    }
+
+    .reason-back {
+      background: var(--card-back-bg);
+      border: 1px solid var(--accent-rose);
+      transform: rotateY(180deg);
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 4px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(244, 213, 141, 0.35);
+      border-radius: 9999px;
+    }
+    body.day-mode .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(30, 75, 143, 0.28);
+    }
+
+    #mainCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #mainCanvas:active { cursor: grabbing; }
+
+    @media (max-width: 768px) {
+      .mobile-compact-btn {
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+      }
+    }
+  </style>
+</head>
+<body class="relative overflow-hidden">
+
+  <!-- Reproductor de música (sin repetición, se detiene al terminar) -->
+  <audio id="customAudio" src="musica.mp4" preload="auto"></audio>
+
+  <!-- Capa de transición suave entre Modo Noche y Modo Día -->
+  <div id="themeFlash"></div>
+
+  <!-- Lienzo Principal -->
+  <canvas id="mainCanvas"></canvas>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+  <div id="introOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-5 text-center backdrop-blur-md transition-opacity duration-1000" style="background: var(--intro-bg);">
+    <div class="max-w-xl w-full flex flex-col items-center space-y-5">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel text-[11px] font-display tracking-[0.22em] uppercase text-gold">
+        <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+        <span>FELIZ CUMPLEAÑOS YOSS</span>
+      </div>
+
+      <h1 class="font-serif-hero text-3xl sm:text-5xl md:text-6xl font-medium text-main title-glow leading-tight">
+        Para: <span class="italic text-rose">Jocelyn Romero Valencia</span>
+      </h1>
+
+      <p class="font-serif-hero italic text-lg sm:text-2xl text-muted max-w-md leading-relaxed">
+        Tus 20 años · Un universo hecho de palabras para ti
+      </p>
+
+      <p class="text-xs sm:text-sm text-subtle max-w-sm leading-relaxed">
+        Más de 100 idiomas diciendo feliz cumpleaños, te amo y gracias por existir.
+      </p>
+
+      <div class="flex items-center justify-center gap-3 sm:gap-5 pt-2 w-full max-w-md">
+        <!-- Gatito Blanco -->
+        <svg class="w-12 h-14 sm:w-16 sm:h-18 shrink-0 drop-shadow-[0_0_12px_rgba(125,211,252,0.45)]" viewBox="0 0 80 90" fill="none" aria-label="Gatito blanco">
+          <path d="M22 76 C6 76, 4 56, 15 52" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round"/>
+          <ellipse cx="42" cy="64" rx="20" ry="22" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.2"/>
+          <path d="M24 34 L20 12 L37 25 Z" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.2"/>
+          <path d="M24 30 L22 17 L33 25 Z" fill="#f9a8d4"/>
+          <path d="M60 34 L64 12 L47 25 Z" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.2"/>
+          <path d="M60 30 L62 17 L51 25 Z" fill="#f9a8d4"/>
+          <circle cx="42" cy="36" r="18" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.2"/>
+          <ellipse cx="35.5" cy="34.5" rx="2.7" ry="3.2" fill="#38bdf8"/>
+          <ellipse cx="48.5" cy="34.5" rx="2.7" ry="3.2" fill="#38bdf8"/>
+          <circle cx="35.5" cy="34.5" r="1.3" fill="#0f172a"/>
+          <circle cx="48.5" cy="34.5" r="1.3" fill="#0f172a"/>
+          <circle cx="36.3" cy="33.4" r="0.8" fill="#ffffff"/>
+          <circle cx="49.3" cy="33.4" r="0.8" fill="#ffffff"/>
+          <path d="M40 39 L44 39 L42 41.5 Z" fill="#f472b6"/>
+          <path d="M28 38 L16 36 M28 41 L17 42 M56 38 L68 36 M56 41 L67 42" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Botón Abrir Regalo -->
+        <button id="openGiftBtn" class="btn-gold px-5 sm:px-8 py-3.5 rounded-full text-xs sm:text-sm font-display tracking-[0.14em] uppercase flex items-center gap-2.5 cursor-pointer shrink-0">
+          <span>Abrir tu regalo</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <!-- Gatito Negro -->
+        <svg class="w-12 h-14 sm:w-16 sm:h-18 shrink-0 drop-shadow-[0_0_12px_rgba(203,213,225,0.35)]" viewBox="0 0 80 90" fill="none" aria-label="Gatito negro">
+          <path d="M58 76 C74 76, 76 56, 65 52" stroke="#1e2438" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M58 76 C74 76, 76 56, 65 52" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          <ellipse cx="38" cy="64" rx="20" ry="22" fill="#141826" stroke="#cbd5e1" stroke-width="1.2"/>
+          <path d="M20 34 L16 12 L33 25 Z" fill="#141826" stroke="#cbd5e1" stroke-width="1.2"/>
+          <path d="M56 34 L60 12 L43 25 Z" fill="#141826" stroke="#cbd5e1" stroke-width="1.2"/>
+          <circle cx="38" cy="36" r="18" fill="#141826" stroke="#cbd5e1" stroke-width="1.2"/>
+          <ellipse cx="31.5" cy="34.5" rx="2.7" ry="3.2" fill="#fbbf24"/>
+          <ellipse cx="44.5" cy="34.5" rx="2.7" ry="3.2" fill="#fbbf24"/>
+          <ellipse cx="31.5" cy="34.5" rx="1.1" ry="2.4" fill="#070914"/>
+          <ellipse cx="44.5" cy="34.5" rx="1.1" ry="2.4" fill="#070914"/>
+          <circle cx="32.3" cy="33.4" r="0.8" fill="#ffffff"/>
+          <circle cx="45.3" cy="33.4" r="0.8" fill="#ffffff"/>
+          <path d="M36 39 L40 39 L38 41.5 Z" fill="#e6a4b4"/>
+          <path d="M24 38 L12 36 M24 41 L13 42 M52 38 L64 36 M52 41 L63 42" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+      </div>
+
+      <p class="text-[10px] sm:text-[11px] tracking-widest uppercase text-subtle pt-1">
+        Sube el volumen para vivir la experiencia completa
+      </p>
+    </div>
+  </div>
+
+  <!-- HUD SUPERIOR -->
+  <header id="hudTop" class="fixed top-0 left-0 right-0 z-20 pointer-events-none px-2.5 py-2.5 sm:px-5 sm:py-3.5 flex items-start justify-between gap-2 opacity-0 transition-opacity duration-700">
+    <div class="flex flex-col gap-1.5 max-w-[46%] sm:max-w-xs">
+      <div class="glass-panel rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 inline-flex flex-col gap-0.5 w-fit">
+        <div class="flex items-baseline justify-between gap-3 sm:gap-4">
+          <span class="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-subtle">frases</span>
+          <span class="text-[11px] sm:text-sm font-medium text-main tabular-nums">
+            <span id="phraseCount">0</span><span class="text-subtle font-normal"> / <span id="phraseTotal">0</span></span>
+          </span>
+        </div>
+        <div class="flex items-baseline justify-between gap-3 sm:gap-4">
+          <span class="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-subtle">idiomas</span>
+          <span class="text-[11px] sm:text-sm font-medium text-gold tabular-nums">
+            <span id="langCount">0</span><span class="text-subtle font-normal"> / <span id="langTotal">0</span></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl px-3 py-1.5 inline-flex flex-col gap-0.5 max-w-full">
+        <div class="flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-current text-rose shrink-0"></span>
+          <span id="liveTicker" class="text-[10px] sm:text-[11px] text-main font-medium truncate">
+            Español · Feliz cumpleaños, Yoss
+          </span>
+        </div>
+        <span id="liveTickerEs" class="text-[10px] italic text-muted pl-3 truncate">
+          «Feliz cumpleaños, Yoss»
+        </span>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex flex-col items-center text-center pt-0.5">
+      <h2 class="font-serif-hero text-4xl xl:text-5xl font-semibold text-main hero-header-title tracking-wide leading-none">
+        Feliz cumpleaños, <span class="italic text-rose">Yoss</span>
+      </h2>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto flex-wrap justify-end">
+      <button id="themeBtn" title="Cambiar entre Modo Día y Modo Noche" class="glass-panel hover:opacity-90 text-main rounded-full px-2.5 sm:px-3.5 py-2 text-[10px] sm:text-xs tracking-wider uppercase font-display transition cursor-pointer flex items-center gap-1.5 mobile-compact-btn">
+        <svg id="iconSun" class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="iconMoon" class="w-3.5 h-3.5 text-gold hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <span id="themeBtnLabel" class="hidden sm:inline">Modo Día</span>
+      </button>
+
+      <button id="tourBtn" class="glass-panel hover:opacity-90 text-main rounded-full px-2.5 sm:px-3.5 py-2 text-[10px] sm:text-xs tracking-wider uppercase font-display transition cursor-pointer flex items-center gap-1.5 mobile-compact-btn">
+        <svg id="tourPlayIcon" class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg id="tourStopIcon" class="w-3.5 h-3.5 text-rose hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="6" width="12" height="12" rx="1.5"></rect>
+        </svg>
+        <span id="tourBtnLabel">Recorrido</span>
+      </button>
+
+      <button id="blowBtn" class="glass-panel hover:opacity-90 text-main rounded-full px-2.5 sm:px-3.5 py-2 text-[10px] sm:text-xs tracking-wider uppercase font-display transition cursor-pointer flex items-center gap-1.5 mobile-compact-btn">
+        <svg class="w-3.5 h-3.5 text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2c.5 2.5 2.5 4 2.5 6.5a2.5 2.5 0 0 1-5 0C9.5 6 11.5 4.5 12 2z"></path>
+          <path d="M9 14h6v7H9z"></path>
+        </svg>
+        <span id="blowBtnLabel" class="hidden sm:inline">Soplar velas</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Título móvil -->
+  <div id="mobileTitle" class="lg:hidden fixed top-[74px] left-1/2 -translate-x-1/2 z-10 pointer-events-none opacity-0 transition-opacity duration-700 w-full px-4 text-center">
+    <h2 class="font-serif-hero text-2xl sm:text-3xl font-semibold text-main hero-header-title whitespace-nowrap">
+      Feliz cumpleaños, <span class="italic text-rose">Yoss</span>
+    </h2>
+  </div>
+
+  <!-- Subtítulo flotante -->
+  <div id="captionPill" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-20 pointer-events-none opacity-0 transition-all duration-500 translate-y-2 max-w-[92vw]">
+    <div class="glass-panel rounded-full px-4 sm:px-5 py-2 text-center">
+      <p id="captionText" class="font-serif-hero italic text-sm sm:text-lg text-main truncate"></p>
+    </div>
+  </div>
+
+  <!-- Toast al soplar velas -->
+  <div id="wishToast" class="fixed top-24 sm:top-28 left-1/2 -translate-x-1/2 z-30 pointer-events-none opacity-0 transition-all duration-500 -translate-y-2 max-w-[92vw]">
+    <div class="glass-panel rounded-2xl sm:rounded-full px-5 py-2.5 text-center">
+      <p class="font-serif-hero italic text-base sm:text-xl text-main leading-snug">
+        Pide un deseo, Yoss... ¡Felices 20 vueltecitas al sol, mi corazón de melón!
+      </p>
+    </div>
+  </div>
+
+  <!-- Tooltip al pasar cursor o tocar una frase -->
+  <div id="wordTooltip" class="fixed z-30 pointer-events-none opacity-0 transition-opacity duration-150 glass-panel rounded-xl px-3.5 py-2 max-w-[240px]">
+    <div id="tooltipLang" class="text-[9px] font-display tracking-widest uppercase text-gold"></div>
+    <div id="tooltipText" class="text-sm text-main font-medium leading-snug"></div>
+    <div id="tooltipEs" class="text-[11px] italic text-muted mt-0.5 leading-snug"></div>
+  </div>
+
+  <!-- BARRA FLOTANTE INFERIOR -->
+  <nav id="hudBottom" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 w-[95%] max-w-3xl opacity-0 transition-opacity duration-700">
+    <div class="glass-panel rounded-full p-1.5 sm:p-2 flex items-center justify-between gap-1 overflow-x-auto custom-scroll">
+      <div class="flex items-center gap-1">
+        <button data-view="all" class="nav-btn active px-3 sm:px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap cursor-pointer">
+          Vista completa
+        </button>
+        <button data-view="cake" class="nav-btn px-3 sm:px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap cursor-pointer">
+          Pastel 20
+        </button>
+        <button data-view="cats" class="nav-btn px-3 sm:px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap cursor-pointer">
+          Gatitos
+        </button>
+        <button id="openModalBtn" class="nav-btn px-3 sm:px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium text-main border border-current/20 whitespace-nowrap cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Carta y 20 razones</span>
+        </button>
+      </div>
+
+      <div class="h-5 w-px bg-current opacity-15 shrink-0 mx-0.5"></div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="musicBtn" title="Música ON/OFF" class="h-9 px-2.5 sm:px-3 rounded-full flex items-center justify-center gap-1.5 text-main border border-current/20 hover:opacity-85 transition cursor-pointer text-xs">
+          <svg id="iconMusicOn" class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <svg id="iconMusicOff" class="w-3.5 h-3.5 hidden opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+            <line x1="22" x2="16" y1="9" y2="15"></line>
+            <line x1="16" x2="22" y1="9" y2="15"></line>
+          </svg>
+          <span id="musicLabel" class="hidden sm:inline font-medium">ON</span>
+        </button>
+
+        <button id="zoomOutBtn" title="Alejar" class="w-9 h-9 rounded-full flex items-center justify-center text-main border border-current/15 hover:opacity-80 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+
+        <button id="zoomInBtn" title="Acercar" class="w-9 h-9 rounded-full flex items-center justify-center text-main border border-current/15 hover:opacity-80 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MODAL: CARTA Y 20 RAZONES -->
+  <div id="dedicationModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 backdrop-blur-md transition-opacity duration-300 opacity-0" style="background: var(--modal-backdrop);">
+    <div id="modalCard" class="glass-panel relative w-full max-w-2xl rounded-3xl p-6 sm:p-8 transform scale-95 transition-transform duration-300 max-h-[88vh] flex flex-col">
+      <button id="closeModalBtn" aria-label="Cerrar" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-current/15 flex items-center justify-center text-muted hover:text-main transition cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2 mb-5 pr-10">
+        <button data-tab="letter" class="modal-tab nav-btn active px-4 py-2 rounded-full text-[11px] font-display tracking-widest uppercase cursor-pointer">
+          Mi carta para ti
+        </button>
+        <button data-tab="reasons" class="modal-tab nav-btn px-4 py-2 rounded-full text-[11px] font-display tracking-widest uppercase cursor-pointer">
+          20 razones
+        </button>
+      </div>
+
+      <div class="overflow-y-auto custom-scroll pr-1 flex-1">
+        <div id="tabLetter" class="space-y-4">
+          <div>
+            <h3 class="font-serif-hero text-3xl sm:text-4xl font-medium text-main title-glow">
+              Feliz cumpleaños, <span class="italic text-rose">Yoss</span>
+            </h3>
+            <p class="font-display text-[11px] tracking-[0.18em] uppercase text-gold mt-1">
+              De mí, para Jocelyn Romero Valencia
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base text-muted leading-relaxed pt-1">
+            <p>
+              Hoy celebramos tus <strong class="text-main font-semibold">20 años</strong>, y quería regalarte un pequeño universo que guarde lo mucho que significas para mí.
+            </p>
+            <p>
+              En este pastel y en estos dos gatitos hay más de <strong class="text-rose font-semibold">100 idiomas</strong> repitiendo tres cosas que nunca me voy a cansar de decirte: <em class="text-main">feliz cumpleaños, te amo y gracias por existir</em>.
+            </p>
+            <p>
+              Gracias por ser mi única y más preciada amistad que tengo en la vida. Te adoro y te quiero mucho; espero poder compartir el futuro contigo y seguir juntas. Te amo, te quiero y gracias por ser la personita tan linda que eres.
+            </p>
+            <p class="font-serif-hero italic text-xl text-main pt-1">
+              Que esta nueva década te regale todo lo que sueñas y más. Nunca dejes de brillar.
+            </p>
+          </div>
+        </div>
+
+        <div id="tabReasons" class="hidden">
+          <p class="text-xs text-subtle mb-4">
+            Toca cada tarjeta para descubrir 20 razones por las que celebro tu vida.
+          </p>
+          <div id="reasonsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pb-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // 1. BASE DE DATOS MULTILINGÜE
+      const PHRASES_DB = [
+        { lang: "Español", text: "Feliz cumpleaños", es: "Feliz cumpleaños" },
+        { lang: "Español", text: "Te amo", es: "Te amo" },
+        { lang: "Español", text: "Gracias por existir", es: "Gracias por existir" },
+        { lang: "Inglés", text: "Happy Birthday", es: "Feliz cumpleaños" },
+        { lang: "Inglés", text: "I love you", es: "Te amo" },
+        { lang: "Inglés", text: "Thank you for existing", es: "Gracias por existir" },
+        { lang: "Francés", text: "Joyeux anniversaire", es: "Feliz cumpleaños" },
+        { lang: "Francés", text: "Je t'aime", es: "Te amo" },
+        { lang: "Italiano", text: "Buon compleanno", es: "Feliz cumpleaños" },
+        { lang: "Italiano", text: "Ti amo", es: "Te amo" },
+        { lang: "Portugués", text: "Feliz aniversário", es: "Feliz cumpleaños" },
+        { lang: "Portugués", text: "Eu te amo", es: "Te amo" },
+        { lang: "Alemán", text: "Alles Gute zum Geburtstag", es: "Feliz cumpleaños" },
+        { lang: "Alemán", text: "Ich liebe dich", es: "Te amo" },
+        { lang: "Japonés", text: "お誕生日おめでとう", es: "Feliz cumpleaños" },
+        { lang: "Japonés", text: "愛してる", es: "Te amo" },
+        { lang: "Coreano", text: "생일 축하해요", es: "Feliz cumpleaños" },
+        { lang: "Coreano", text: "사랑해요", es: "Te amo" },
+        { lang: "Chino (Simplificado)", text: "生日快乐", es: "Feliz cumpleaños" },
+        { lang: "Chino (Tradicional)", text: "我愛你", es: "Te amo" },
+        { lang: "Árabe", text: "عيد ميلاد سعيد", es: "Feliz cumpleaños" },
+        { lang: "Árabe", text: "أحبك", es: "Te amo" },
+        { lang: "Ruso", text: "С днём рождения", es: "Feliz cumpleaños" },
+        { lang: "Ruso", text: "Я тебя люблю", es: "Te amo" },
+        { lang: "Griego", text: "Χρόνια πολλά", es: "Feliz cumpleaños" },
+        { lang: "Griego", text: "Σ' αγαπώ", es: "Te amo" },
+        { lang: "Hindi", text: "जन्मदिन मुबारक हो", es: "Feliz cumpleaños" },
+        { lang: "Bengalí", text: "শুভ জন্মদিন", es: "Feliz cumpleaños" },
+        { lang: "Tailandés", text: "สุขสันต์วันเกิด", es: "Feliz cumpleaños" },
+        { lang: "Vietnamita", text: "Chúc mừng sinh nhật", es: "Feliz cumpleaños" },
+        { lang: "Turco", text: "Doğum günün kutlu olsun", es: "Feliz cumpleaños" },
+        { lang: "Hebreo", text: "יום הולדת שמח", es: "Feliz cumpleaños" },
+        { lang: "Persa", text: "تولدت مبارک", es: "Feliz cumpleaños" },
+        { lang: "Urdu", text: "سالگرہ مبارک", es: "Feliz cumpleaños" },
+        { lang: "Tamil", text: "பிறந்தநாள் வாழ்த்துக்கள்", es: "Feliz cumpleaños" },
+        { lang: "Telugu", text: "పుట్టినరోజు శుభాకాంక్షలు", es: "Feliz cumpleaños" },
+        { lang: "Polaco", text: "Wszystkiego najlepszego", es: "Feliz cumpleaños" },
+        { lang: "Neerlandés", text: "Gefeliciteerd", es: "Feliz cumpleaños" },
+        { lang: "Sueco", text: "Grattis på födelsedagen", es: "Feliz cumpleaños" },
+        { lang: "Noruego", text: "Gratulerer med dagen", es: "Feliz cumpleaños" },
+        { lang: "Danés", text: "Tillykke med fødselsdagen", es: "Feliz cumpleaños" },
+        { lang: "Finés", text: "Hyvää syntymäpäivää", es: "Feliz cumpleaños" },
+        { lang: "Islandés", text: "Til hamingju með afmælið", es: "Feliz cumpleaños" },
+        { lang: "Quechua", text: "Kusi punchaw", es: "Feliz cumpleaños" },
+        { lang: "Guaraní", text: "Rohayhu", es: "Te amo" },
+        { lang: "Náhuatl", text: "Nimitznequi", es: "Te amo" },
+        { lang: "Maya Yucateco", text: "Ki'imak óolal k'iin", es: "Feliz cumpleaños" },
+        { lang: "Aymara", text: "Suma urupana", es: "Feliz cumpleaños" },
+        { lang: "Suajili", text: "Nakupenda", es: "Te amo" },
+        { lang: "Maorí", text: "Rā whānau ki a koe", es: "Feliz cumpleaños" },
+        { lang: "Samoano", text: "Ou te alofa ia te oe", es: "Te amo" },
+        { lang: "Hawaiano", text: "Hauʻoli lā hānau", es: "Feliz cumpleaños" },
+        { lang: "Tagalo", text: "Maligayang kaarawan", es: "Feliz cumpleaños" },
+        { lang: "Indonesio", text: "Selamat ulang tahun", es: "Feliz cumpleaños" },
+        { lang: "Malayo", text: "Selamat hari jadi", es: "Feliz cumpleaños" },
+        { lang: "Birmano", text: "ပျော်ရွှင်ဖွယ်မွေးနေ့ပါ", es: "Feliz cumpleaños" },
+        { lang: "Jemer", text: "រីករាយថ្ងៃកំណើត", es: "Feliz cumpleaños" },
+        { lang: "Georgiano", text: "მიყვარხარ", es: "Te amo" },
+        { lang: "Armenio", text: "Ծնունդդ շնորհավոր", es: "Feliz cumpleaños" },
+        { lang: "Ucraniano", text: "З днем народження", es: "Feliz cumpleaños" },
+        { lang: "Checo", text: "Všechno nejlepší", es: "Feliz cumpleaños" },
+        { lang: "Eslovaco", text: "Všetko najlepšie", es: "Feliz cumpleaños" },
+        { lang: "Húngaro", text: "Boldog születésnapot", es: "Feliz cumpleaños" },
+        { lang: "Rumano", text: "La mulți ani", es: "Feliz cumpleaños" },
+        { lang: "Búlgaro", text: "Честит рожден ден", es: "Feliz cumpleaños" },
+        { lang: "Serbio", text: "Срећан рођендан", es: "Feliz cumpleaños" },
+        { lang: "Croata", text: "Sretan rođendan", es: "Feliz cumpleaños" },
+        { lang: "Esloveno", text: "Vse najboljše", es: "Feliz cumpleaños" },
+        { lang: "Catalán", text: "Per molts anys", es: "Feliz cumpleaños" },
+        { lang: "Euskera", text: "Zorionak zuri", es: "Feliz cumpleaños" },
+        { lang: "Gallego", text: "Feliz aniversario", es: "Feliz cumpleaños" },
+        { lang: "Galés", text: "Penblwydd hapus", es: "Feliz cumpleaños" },
+        { lang: "Irlandés", text: "Lá breithe sona duit", es: "Feliz cumpleaños" },
+        { lang: "Gaélico Escocés", text: "Co-là-breith sona", es: "Feliz cumpleaños" },
+        { lang: "Latín", text: "Felix dies natalis", es: "Feliz cumpleaños" },
+        { lang: "Esperanto", text: "Feliĉan naskiĝtagon", es: "Feliz cumpleaños" },
+        { lang: "Mongol", text: "Төрсөн өдрийн мэнд", es: "Feliz cumpleaños" },
+        { lang: "Nepalí", text: "जन्मदिनको शुभकामना", es: "Feliz cumpleaños" },
+        { lang: "Amárico", text: "መልካም ልደት", es: "Feliz cumpleaños" },
+        { lang: "Yoruba", text: "E ku ojo ibi", es: "Feliz cumpleaños" },
+        { lang: "Zulú", text: "Ngiyakuthanda", es: "Te amo" },
+        { lang: "Afrikáans", text: "Veels geluk", es: "Feliz cumpleaños" },
+        { lang: "Albanés", text: "Gëzuar ditëlindjen", es: "Feliz cumpleaños" },
+        { lang: "Azerbaiyano", text: "Ad günün mübarək", es: "Feliz cumpleaños" },
+        { lang: "Bielorruso", text: "З днём нараджэння", es: "Feliz cumpleaños" },
+        { lang: "Bosnio", text: "Volim te", es: "Te amo" },
+        { lang: "Cebuano", text: "Gihigugma ko ikaw", es: "Te amo" },
+        { lang: "Estonio", text: "Palju õnne", es: "Feliz cumpleaños" },
+        { lang: "Letón", text: "Daudz laimes", es: "Feliz cumpleaños" },
+        { lang: "Lituano", text: "Su gimtadieniu", es: "Feliz cumpleaños" },
+        { lang: "Macedonio", text: "Среќен роденден", es: "Feliz cumpleaños" },
+        { lang: "Maltés", text: "Inħobbok", es: "Te amo" },
+        { lang: "Kazajo", text: "Туған күніңмен", es: "Feliz cumpleaños" },
+        { lang: "Kirguís", text: "Туулган күнүң менен", es: "Feliz cumpleaños" },
+        { lang: "Uzbeko", text: "Men seni sevaman", es: "Te amo" },
+        { lang: "Tayiko", text: "Зодрӯз муборак", es: "Feliz cumpleaños" },
+        { lang: "Turcomano", text: "Men seni söýýärin", es: "Te amo" },
+        { lang: "Guyaratí", text: "જન્મદિવસની શુભેચ્છા", es: "Feliz cumpleaños" },
+        { lang: "Canarés", text: "ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು", es: "Feliz cumpleaños" },
+        { lang: "Malabar", text: "ജന്മദിനാശംസകൾ", es: "Feliz cumpleaños" },
+        { lang: "Maratí", text: "वाढदिवसाच्या शुभेच्छा", es: "Feliz cumpleaños" },
+        { lang: "Panyabí", text: "ਜਨਮਦਿਨ ਮੁਬਾਰਕ", es: "Feliz cumpleaños" },
+        { lang: "Cingalés", text: "සුභ උපන්දිනයක්", es: "Feliz cumpleaños" },
+        { lang: "Lao", text: "ສຸກສັນວັນເກີດ", es: "Feliz cumpleaños" },
+        { lang: "Haitiano", text: "Mwen renmen ou", es: "Te amo" },
+        { lang: "Fiyiano", text: "Au domoni iko", es: "Te amo" },
+        { lang: "Tongano", text: "Oku ou ofa atu", es: "Te amo" },
+        { lang: "Somalí", text: "Dhalasho wacan", es: "Feliz cumpleaños" },
+        { lang: "Hausa", text: "Ina son ka", es: "Te amo" },
+        { lang: "Igbo", text: "A hụrụ m gị n'anya", es: "Te amo" },
+        { lang: "Xhosa", text: "Ndiyakuthanda", es: "Te amo" },
+        { lang: "Malgache", text: "Tiako ianao", es: "Te amo" },
+        { lang: "Kurdo", text: "Ez te hez dikim", es: "Te amo" },
+        { lang: "Pastún", text: "زه تا سره مینه لرم", es: "Te amo" },
+        { lang: "Luxemburgués", text: "Alles Guddes", es: "Feliz cumpleaños" },
+        { lang: "Frisón", text: "Ik hâld fan dy", es: "Te amo" },
+        { lang: "Corso", text: "Bon anniversariu", es: "Feliz cumpleaños" },
+        { lang: "Javanés", text: "Sugeng tanggap warsa", es: "Feliz cumpleaños" }
+      ];
+
+      const HERO_SPANISH_LINES = [
+        { text: "Feliz cumpleaños, Yoss", es: "Feliz cumpleaños, Yoss" },
+        { text: "Te amo", es: "Te amo" },
+        { text: "Gracias por existir", es: "Gracias por existir" },
+        { text: "Felices 20 años", es: "Felices 20 años" }
+      ];
+
+      const TWENTY_REASONS = [
+        "Por tu risa contagiosa que ilumina cualquier lugar.",
+        "Por estar siempre cuando más necesito un abrazo o un consejo.",
+        "Por todas las pláticas eternas que nunca quiero que terminen.",
+        "Por tu corazón enorme y la forma tan bonita en que quieres.",
+        "Por ser tú misma sin filtros y brillar con luz propia.",
+        "Por cada aventura y locura que hemos compartido.",
+        "Por escucharme siempre con paciencia y cariño.",
+        "Por hacerme reír incluso en los días más grises.",
+        "Por tu fuerza y valentía para cumplir cada meta.",
+        "Por los detalles pequeños que hacen nuestra amistad gigante.",
+        "Por tu vibra tan bonita que transmite paz.",
+        "Por todos los recuerdos inolvidables que ya tenemos.",
+        "Por inspirarme a ser mejor persona cada día.",
+        "Por entenderme con una sola mirada.",
+        "Por tu sensibilidad y empatía con quienes te rodean.",
+        "Por celebrar mis logros como si fueran tuyos.",
+        "Por ser un lugar seguro al que siempre puedo volver.",
+        "Por tu dulzura, tu humor y tu forma única de ver el mundo.",
+        "Por cada momento que aún nos falta vivir juntas.",
+        "Simplemente, gracias por ser la personita tan linda que eres."
+      ];
+
+      // 2. CONFIGURACIÓN DEL MUNDO Y CÁMARA
+      const canvas = document.getElementById('mainCanvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      const WORLD_W = 1600;
+      const WORLD_H = 900;
+      const CAKE_X = 800;
+      const HERO_Y = 508;
+      const WHITE_CAT_X = 310;
+      const BLACK_CAT_X = 1290;
+      const CAT_BASE_Y = 635;
+
+      const FLAME_POS = [
+        { x: 752, y: 204 },
+        { x: 848, y: 204 }
+      ];
+
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 3);
+
+      const camera = {
+        x: WORLD_W / 2,
+        y: 475,
+        zoom: 1,
+        targetX: WORLD_W / 2,
+        targetY: 475,
+        targetZoom: 1,
+        minZoom: 0.25,
+        maxZoom: 8.5
+      };
+
+      let started = false;
+      let candlesLit = true;
+      let isDayMode = false;
+      let introAnim = { active: false, startTime: 0 };
+      let tourActive = false;
+      let tourStartTime = 0;
+
+      const placedWords = [];
+      const stars = [];
+      const clouds = [];
+      const fireworks = [];
+      const smokeWisps = [];
+
+      const liveTicker = document.getElementById('liveTicker');
+      const liveTickerEs = document.getElementById('liveTickerEs');
+      const captionPill = document.getElementById('captionPill');
+      const captionText = document.getElementById('captionText');
+      const wordTooltip = document.getElementById('wordTooltip');
+      const tooltipLang = document.getElementById('tooltipLang');
+      const tooltipText = document.getElementById('tooltipText');
+      const tooltipEs = document.getElementById('tooltipEs');
+
+      function getBaseFitZoom() {
+        const margin = viewW < 640 ? 0.94 : 0.88;
+        return Math.min((viewW * margin) / 1380, (viewH * 0.72) / 620);
+      }
+
+      function initSky() {
+        stars.length = 0;
+        for (let i = 0; i < 160; i++) {
+          stars.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: Math.random() * 1.4 + 0.3,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.8 + Math.random() * 1.8
+          });
+        }
+        clouds.length = 0;
+        for (let i = 0; i < 7; i++) {
+          clouds.push({
+            x: Math.random(),
+            y: 0.08 + Math.random() * 0.45,
+            scale: 0.65 + Math.random() * 0.9,
+            speed: 0.002 + Math.random() * 0.003
+          });
+        }
+      }
+
+      // 3. GENERACIÓN DE SILUETAS
+      function buildArtwork() {
+        const maskCanvas = document.createElement('canvas');
+        maskCanvas.width = WORLD_W;
+        maskCanvas.height = WORLD_H;
+        const mctx = maskCanvas.getContext('2d');
+        mctx.clearRect(0, 0, WORLD_W, WORLD_H);
+
+        const regColor = (code) => `rgb(${code}, 0, 0)`;
+
+        // Pedestal
+        mctx.fillStyle = regColor(50);
+        mctx.beginPath();
+        mctx.ellipse(CAKE_X, 718, 250, 16, 0, 0, Math.PI * 2);
+        mctx.fill();
+        mctx.beginPath();
+        mctx.moveTo(CAKE_X - 38, 728);
+        mctx.lineTo(CAKE_X + 38, 728);
+        mctx.lineTo(CAKE_X + 52, 766);
+        mctx.lineTo(CAKE_X - 52, 766);
+        mctx.closePath();
+        mctx.fill();
+        mctx.beginPath();
+        mctx.ellipse(CAKE_X, 768, 120, 14, 0, 0, Math.PI * 2);
+        mctx.fill();
+
+        // Pastel de 3 pisos + glaseado
+        mctx.fillStyle = regColor(10);
+        roundRect(mctx, CAKE_X - 215, 588, 430, 124, 14);
+        mctx.fill();
+        drawFrostingDrips(mctx, CAKE_X - 215, 588, 430, 30, 11, regColor(40));
+
+        mctx.fillStyle = regColor(20);
+        roundRect(mctx, CAKE_X - 165, 468, 330, 120, 12);
+        mctx.fill();
+        drawFrostingDrips(mctx, CAKE_X - 165, 468, 330, 26, 9, regColor(40));
+
+        mctx.fillStyle = regColor(30);
+        roundRect(mctx, CAKE_X - 112, 364, 224, 104, 10);
+        mctx.fill();
+        drawFrostingDrips(mctx, CAKE_X - 112, 364, 224, 24, 7, regColor(40));
+
+        // Velas "20"
+        mctx.fillStyle = regColor(60);
+        mctx.font = '800 148px "Inter", sans-serif';
+        mctx.textAlign = 'center';
+        mctx.textBaseline = 'alphabetic';
+        mctx.fillText('2', 752, 358);
+        mctx.fillText('0', 848, 358);
+
+        // Gatito Blanco (izq) y Gatito Negro (der)
+        drawSittingCatMask(mctx, WHITE_CAT_X, CAT_BASE_Y, 1, regColor(70), regColor(75), 0);
+        drawSittingCatMask(mctx, BLACK_CAT_X, CAT_BASE_Y, -1, regColor(85), null, 9);
+        drawSittingCatMask(mctx, BLACK_CAT_X, CAT_BASE_Y, -1, regColor(80), null, 0);
+
+        const maskData = mctx.getImageData(0, 0, WORLD_W, WORLD_H).data;
+        const getReg = (x, y) => {
+          const ix = Math.floor(x);
+          const iy = Math.floor(y);
+          if (ix < 0 || ix >= WORLD_W || iy < 0 || iy >= WORLD_H) return 0;
+          const idx = (iy * WORLD_W + ix) * 4;
+          return maskData[idx + 3] > 128 ? maskData[idx] : 0;
+        };
+
+        placedWords.length = 0;
+        let dbIdx = 0;
+        let heroIdx = 0;
+        const rowStep = 6.2;
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
+
+        for (let y = 212; y < 785; y += rowStep) {
+          let x = 80;
+          while (x < WORLD_W - 80) {
+            if (getReg(x, y - 2) === 0) { x += 2; continue; }
+            const runStart = x;
+            while (x < WORLD_W - 80 && getReg(x, y - 2) !== 0) x++;
+            const runEnd = x;
+            if (runEnd - runStart < 10) continue;
+
+            let curX = runStart + 1;
+            while (curX < runEnd - 6) {
+              const rem = runEnd - curX;
+              const midReg = getReg(curX + Math.min(12, rem * 0.5), y - 2);
+              const inHeroZone = (y >= 496 && y <= 526 && curX >= 735 && curX <= 865 && midReg === 20);
+
+              let text = "";
+              let lang = "";
+              let es = "";
+              let isHeroSpanish = false;
+
+              if (inHeroZone && heroIdx < HERO_SPANISH_LINES.length && rem >= 32) {
+                text = HERO_SPANISH_LINES[heroIdx].text;
+                es = HERO_SPANISH_LINES[heroIdx].es;
+                lang = "Español";
+                isHeroSpanish = true;
+                heroIdx++;
+              } else {
+                const item = PHRASES_DB[dbIdx % PHRASES_DB.length];
+                text = item.text;
+                lang = item.lang;
+                es = item.es;
+                dbIdx++;
+              }
+
+              const fontSize = isHeroSpanish ? 6.1 : (midReg === 60 || midReg === 40 || midReg === 85 ? 5.8 : 5.5);
+              const fontStr = `${isHeroSpanish ? '600' : '500'} ${fontSize}px "Inter", sans-serif`;
+              measureCtx.font = fontStr;
+              let textW = measureCtx.measureText(text).width;
+
+              if (textW > rem) {
+                if (!isHeroSpanish) {
+                  const shortItem = PHRASES_DB[(dbIdx + 3) % 22];
+                  const shortW = measureCtx.measureText(shortItem.text).width;
+                  if (shortW <= rem) {
+                    text = shortItem.text;
+                    lang = shortItem.lang;
+                    es = shortItem.es;
+                    textW = shortW;
+                  } else {
+                    let trimmed = text;
+                    while (trimmed.length > 2 && measureCtx.measureText(trimmed).width > rem) {
+                      trimmed = trimmed.slice(0, -1);
+                    }
+                    if (trimmed.length < 2) break;
+                    text = trimmed;
+                    textW = measureCtx.measureText(text).width;
+                  }
+                } else {
+                  break;
+                }
+              }
+
+              const sampleReg = getReg(curX + textW * 0.5, y - 2) || midReg;
+              const colors = getThemeColorsForRegion(sampleReg, curX, y, isHeroSpanish);
+
+              placedWords.push({
+                text, lang, es, x: curX, y, w: textW, h: fontSize,
+                fontSize, font: fontStr,
+                nightColor: colors.night, dayColor: colors.day, isHeroSpanish
+              });
+
+              curX += textW + 2.4;
+            }
+          }
+        }
+
+        const uniqueLangs = new Set(PHRASES_DB.map(p => p.lang)).size;
+        document.getElementById('phraseTotal').textContent = placedWords.length.toLocaleString('es-MX');
+        document.getElementById('langTotal').textContent = uniqueLangs.toString();
+        document.getElementById('phraseCount').textContent = placedWords.length.toLocaleString('es-MX');
+        document.getElementById('langCount').textContent = uniqueLangs.toString();
+      }
+
+      function getThemeColorsForRegion(reg, x, y, isHero) {
+        if (isHero) return { night: '#fff3d6', day: '#0f2550' };
+        switch (reg) {
+          case 10: return { night: (y % 12 < 6) ? '#f2a6b3' : '#d48c9e', day: (y % 12 < 6) ? '#b82952' : '#991b42' };
+          case 20: return { night: (y % 12 < 6) ? '#f4d58d' : '#d4a373', day: (y % 12 < 6) ? '#b45309' : '#c26a0a' };
+          case 30: return { night: (y % 12 < 6) ? '#f2a6b3' : '#f7c5cf', day: (y % 12 < 6) ? '#b82952' : '#cf3864' };
+          case 40: return { night: (x % 18 < 9) ? '#ffffff' : '#fde8d7', day: (x % 18 < 9) ? '#12264a' : '#1e4b8f' };
+          case 50: return { night: (y % 10 < 5) ? '#cbd5e1' : '#d6c7b2', day: (y % 10 < 5) ? '#1e3a5f' : '#334e73' };
+          case 60: return { night: (y % 10 < 5) ? '#ffe08a' : '#fbbf24', day: (y % 10 < 5) ? '#b45309' : '#d97706' };
+          case 70: return { night: (x % 24 < 12) ? '#ffffff' : '#e2e8f0', day: (x % 24 < 12) ? '#334155' : '#475569' };
+          case 75: return { night: '#f9a8d4', day: '#ec4899' };
+          case 80: return { night: (y % 12 < 6) ? '#434b66' : '#566080', day: (y % 12 < 6) ? '#0f172a' : '#1e293b' };
+          case 85: return { night: (x % 16 < 8) ? '#e2e8f0' : '#94a3b8', day: (x % 16 < 8) ? '#090d16' : '#1e293b' };
+          default: return { night: '#f5f7ff', day: '#0f2550' };
+        }
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      function drawFrostingDrips(c, x, y, w, h, drips, color) {
+        c.fillStyle = color;
+        c.beginPath();
+        c.moveTo(x, y + 10);
+        c.quadraticCurveTo(x, y, x + 10, y);
+        c.lineTo(x + w - 10, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + 10);
+        c.lineTo(x + w, y + h * 0.58);
+        const step = w / drips;
+        for (let i = drips; i >= 1; i--) {
+          const sx = x + i * step;
+          const ex = x + (i - 1) * step;
+          const mid = (sx + ex) / 2;
+          const dropH = (i % 2 === 0) ? h * 1.28 : h * 0.85;
+          c.quadraticCurveTo(mid, y + dropH + 10, ex, y + h * 0.55);
+        }
+        c.closePath();
+        c.fill();
+      }
+
+      function drawSittingCatMask(c, cx, baseY, dir, bodyColor, innerEarColor, inflate) {
+        c.save();
+        c.fillStyle = bodyColor;
+        c.strokeStyle = bodyColor;
+        const pad = inflate || 0;
+
+        c.lineWidth = 26 + pad * 2;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(cx - dir * 48, baseY + 66);
+        c.bezierCurveTo(cx - dir * 138, baseY + 72, cx - dir * 155, baseY - 32, cx - dir * 94, baseY - 46);
+        c.stroke();
+
+        c.beginPath();
+        c.ellipse(cx, baseY + 12, 82 + pad, 98 + pad, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.beginPath();
+        c.ellipse(cx + dir * 26, baseY + 96, 32 + pad * 0.5, 20 + pad * 0.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.beginPath();
+        c.ellipse(cx + dir * 4, baseY - 68, 42 + pad * 0.6, 30 + pad * 0.6, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.beginPath();
+        c.arc(cx + dir * 6, baseY - 110, 68 + pad, 0, Math.PI * 2);
+        c.fill();
+
+        c.beginPath();
+        c.moveTo(cx + dir * 6 - 56 - pad * 0.5, baseY - 140);
+        c.lineTo(cx + dir * 6 - 68 - pad * 0.5, baseY - 222 - pad);
+        c.lineTo(cx + dir * 6 - 10, baseY - 170);
+        c.closePath();
+        c.fill();
+
+        c.beginPath();
+        c.moveTo(cx + dir * 6 + 56 + pad * 0.5, baseY - 140);
+        c.lineTo(cx + dir * 6 + 68 + pad * 0.5, baseY - 222 - pad);
+        c.lineTo(cx + dir * 6 + 10, baseY - 170);
+        c.closePath();
+        c.fill();
+
+        if (innerEarColor) {
+          c.fillStyle = innerEarColor;
+          c.beginPath();
+          c.moveTo(cx + dir * 6 - 46, baseY - 148);
+          c.lineTo(cx + dir * 6 - 55, baseY - 200);
+          c.lineTo(cx + dir * 6 - 19, baseY - 168);
+          c.closePath();
+          c.fill();
+
+          c.beginPath();
+          c.moveTo(cx + dir * 6 + 46, baseY - 148);
+          c.lineTo(cx + dir * 6 + 55, baseY - 200);
+          c.lineTo(cx + dir * 6 + 19, baseY - 168);
+          c.closePath();
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function drawCatBackdrops(c) {
+        c.save();
+        if (isDayMode) {
+          c.shadowColor = 'rgba(255, 255, 255, 0.95)';
+          c.shadowBlur = 22;
+          drawSittingCatMask(c, WHITE_CAT_X, CAT_BASE_Y, 1, 'rgba(255, 255, 255, 0.82)', null, 7);
+          c.shadowBlur = 0;
+          drawSittingCatMask(c, BLACK_CAT_X, CAT_BASE_Y, -1, 'rgba(15, 23, 42, 0.14)', null, 4);
+        } else {
+          const halo = c.createRadialGradient(BLACK_CAT_X, CAT_BASE_Y - 20, 20, BLACK_CAT_X, CAT_BASE_Y - 20, 225);
+          halo.addColorStop(0, 'rgba(196, 210, 255, 0.14)');
+          halo.addColorStop(0.6, 'rgba(148, 163, 184, 0.05)');
+          halo.addColorStop(1, 'rgba(7, 9, 20, 0)');
+          c.fillStyle = halo;
+          c.beginPath();
+          c.arc(BLACK_CAT_X, CAT_BASE_Y - 20, 225, 0, Math.PI * 2);
+          c.fill();
+          drawSittingCatMask(c, BLACK_CAT_X, CAT_BASE_Y, -1, 'rgba(8, 10, 20, 0.86)', null, 2);
+        }
+        c.restore();
+      }
+
+      // CORREGIDO: bucle de ojos completo
+      function drawCatFeatures(c, cx, baseY, dir, isBlack, t) {
+        const hx = cx + dir * 6;
+        const hy = baseY - 110;
+        const blinkCycle = (t + (isBlack ? 2.1 : 0)) % 4.6;
+        const isBlinking = blinkCycle > 4.44;
+        const eyeScaleY = isBlinking ? 0.12 : 1;
+
+        c.save();
+        const eyeColor = isBlack ? '#f59e0b' : (isDayMode ? '#0ea5e9' : '#7dd3fc');
+        const eyeGlow = isBlack ? 'rgba(251, 191, 36, 0.85)' : (isDayMode ? 'rgba(14, 165, 233, 0.55)' : 'rgba(125, 211, 252, 0.65)');
+
+        [-21, 21].forEach((ox) => {
+          c.save();
+          c.translate(hx + ox, hy - 8);
+          c.scale(1, eyeScaleY);
+
+          c.fillStyle = eyeColor;
+          c.shadowColor = eyeGlow;
+          c.shadowBlur = isBlack ? 12 : 8;
+          c.beginPath();
+          c.ellipse(0, 0, 8, 9.2, 0, 0, Math.PI * 2);
+          c.fill();
+
+          if (!isBlinking) {
+            c.shadowBlur = 0;
+            c.fillStyle = '#070914';
+            c.beginPath();
+            c.ellipse(0, 0, 3.0, 7.2, 0, 0, Math.PI * 2);
+            c.fill();
+
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.arc(2.2, -3.2, 2.0, 0, Math.PI * 2);
+            c.fill();
+          }
+          c.restore();
+        });
+
+        c.fillStyle = isBlack ? '#e6a4b4' : (isDayMode ? '#db2777' : '#f9a8d4');
+        c.beginPath();
+        c.moveTo(hx - 4.5, hy + 10);
+        c.lineTo(hx + 4.5, hy + 10);
+        c.lineTo(hx, hy + 15.5);
+        c.closePath();
+        c.fill();
+
+        c.strokeStyle = isDayMode
+          ? (isBlack ? 'rgba(15, 23, 42, 0.72)' : 'rgba(30, 75, 143, 0.65)')
+          : (isBlack ? 'rgba(203, 213, 225, 0.68)' : 'rgba(255, 255, 255, 0.72)');
+        c.lineWidth = 1.15;
+        c.beginPath();
+        c.moveTo(hx - 35, hy + 8); c.lineTo(hx - 82, hy + 2);
+        c.moveTo(hx - 35, hy + 15); c.lineTo(hx - 78, hy + 18);
+        c.moveTo(hx + 35, hy + 8); c.lineTo(hx + 82, hy + 2);
+        c.moveTo(hx + 35, hy + 15); c.lineTo(hx + 78, hy + 18);
+        c.stroke();
+
+        c.restore();
+      }
+
+      // 4. TOGGLE MODO DÍA / MODO NOCHE
+      const themeBtn = document.getElementById('themeBtn');
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+      const themeBtnLabel = document.getElementById('themeBtnLabel');
+      const themeFlash = document.getElementById('themeFlash');
+
+      themeBtn.addEventListener('click', () => {
+        isDayMode = !isDayMode;
+        themeFlash.style.background = isDayMode
+          ? 'radial-gradient(circle at 50% 25%, rgba(255, 250, 220, 0.72), rgba(184, 220, 255, 0.35))'
+          : 'radial-gradient(circle at 50% 45%, rgba(15, 21, 44, 0.65), rgba(7, 9, 20, 0.5))';
+        themeFlash.style.opacity = '1';
+        setTimeout(() => { themeFlash.style.opacity = '0'; }, 160);
+
+        document.body.classList.toggle('day-mode', isDayMode);
+        iconSun.classList.toggle('hidden', isDayMode);
+        iconMoon.classList.toggle('hidden', !isDayMode);
+        themeBtnLabel.textContent = isDayMode ? 'Modo Noche' : 'Modo Día';
+      });
+
+      // 5. AUDIO (SIN REPETICIÓN)
+      const customAudio = document.getElementById('customAudio');
+      const musicBtn = document.getElementById('musicBtn');
+      const iconMusicOn = document.getElementById('iconMusicOn');
+      const iconMusicOff = document.getElementById('iconMusicOff');
+      const musicLabel = document.getElementById('musicLabel');
+
+      let isPlaying = false;
+      let usingFallbackSynth = false;
+      let audioCtx = null;
+      let synthTimer = null;
+      let noteIdx = 0;
+
+      const MELODY = [
+        [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [523.25, 1.0], [493.88, 2.0],
+        [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [587.33, 1.0], [523.25, 2.0],
+        [392.00, 0.75], [392.00, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.00, 1.5],
+        [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.5]
+      ];
+
+      customAudio.addEventListener('ended', () => {
+        isPlaying = false;
+        updateMusicUI();
+      });
+
+      function playSynthNote(freq, dur) {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.085, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(1.2, dur * 1.4));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + Math.max(1.3, dur * 1.5));
+      }
+
+      function runSynthOnce() {
+        if (!isPlaying || !usingFallbackSynth) return;
+        if (noteIdx >= MELODY.length) {
+          isPlaying = false;
+          noteIdx = 0;
+          updateMusicUI();
+          return;
+        }
+        const [freq, beats] = MELODY[noteIdx];
+        playSynthNote(freq, (beats * 460) / 1000);
+        noteIdx++;
+        synthTimer = setTimeout(runSynthOnce, beats * 460);
+      }
+
+      function updateMusicUI() {
+        iconMusicOn.classList.toggle('hidden', !isPlaying);
+        iconMusicOff.classList.toggle('hidden', isPlaying);
+        musicLabel.textContent = isPlaying ? 'ON' : 'OFF';
+      }
+
+      async function startMusic() {
+        isPlaying = true;
+        updateMusicUI();
+        try {
+          if (customAudio.ended) customAudio.currentTime = 0;
+          customAudio.volume = 0.75;
+          await customAudio.play();
+          usingFallbackSynth = false;
+        } catch (_) {
+          usingFallbackSynth = true;
+          noteIdx = 0;
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          clearTimeout(synthTimer);
+          runSynthOnce();
+        }
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        updateMusicUI();
+        customAudio.pause();
+        clearTimeout(synthTimer);
+      }
+
+      musicBtn.addEventListener('click', () => (isPlaying ? stopMusic() : startMusic()));
+
+      // 6. VISTAS, RECORRIDO, VELAS Y MODAL
+      function showCaption(text) {
+        captionText.textContent = text;
+        captionPill.classList.remove('opacity-0', 'translate-y-2');
+      }
+
+      function hideCaption() {
+        captionPill.classList.add('opacity-0', 'translate-y-2');
+      }
+
+      function setView(viewName) {
+        stopTour();
+        introAnim.active = false;
+        const base = getBaseFitZoom();
+        document.querySelectorAll('[data-view]').forEach(b => {
+          b.classList.toggle('active', b.dataset.view === viewName);
+        });
+        if (viewName === 'all') {
+          camera.targetX = WORLD_W / 2;
+          camera.targetY = 485;
+          camera.targetZoom = base;
+        } else if (viewName === 'cake') {
+          camera.targetX = CAKE_X;
+          camera.targetY = 490;
+          camera.targetZoom = Math.min(camera.maxZoom, base * 1.9);
+        } else if (viewName === 'cats') {
+          camera.targetX = WORLD_W / 2;
+          camera.targetY = 580;
+          camera.targetZoom = Math.min(camera.maxZoom, base * 1.15);
+        }
+      }
+
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.view));
+      });
+
+      document.getElementById('zoomInBtn').addEventListener('click', () => {
+        stopTour();
+        introAnim.active = false;
+        camera.targetZoom = Math.min(camera.maxZoom, camera.targetZoom * 1.4);
+      });
+
+      document.getElementById('zoomOutBtn').addEventListener('click', () => {
+        stopTour();
+        introAnim.active = false;
+        camera.targetZoom = Math.max(camera.minZoom, camera.targetZoom / 1.4);
+      });
+
+      // Recorrido cinematográfico
+      const tourBtn = document.getElementById('tourBtn');
+      const tourPlayIcon = document.getElementById('tourPlayIcon');
+      const tourStopIcon = document.getElementById('tourStopIcon');
+      const tourBtnLabel = document.getElementById('tourBtnLabel');
+
+      const TOUR_STOPS = [
+        { duration: 3.4, x: CAKE_X, y: HERO_Y, zoomMult: 6.0, caption: "Todo empieza con tres frases para ti..." },
+        { duration: 3.4, x: CAKE_X + 95, y: 635, zoomMult: 5.2, caption: "Repetidas en más de 100 idiomas alrededor del mundo" },
+        { duration: 3.2, x: CAKE_X, y: 295, zoomMult: 3.4, caption: "Tus 20 años brillando con luz propia" },
+        { duration: 3.2, x: WHITE_CAT_X, y: 560, zoomMult: 2.8, caption: "Un gatito blanco lleno de cariño" },
+        { duration: 3.2, x: BLACK_CAT_X, y: 560, zoomMult: 2.8, caption: "Y un gatito negro cuidando tus sueños" },
+        { duration: 3.5, x: WORLD_W / 2, y: 485, zoomMult: 1.0, caption: "¡Feliz cumpleaños, Yoss!" }
+      ];
+
+      function startTour() {
+        introAnim.active = false;
+        tourActive = true;
+        tourStartTime = performance.now();
+        tourPlayIcon.classList.add('hidden');
+        tourStopIcon.classList.remove('hidden');
+        tourBtnLabel.textContent = 'Detener';
+      }
+
+      function stopTour() {
+        if (!tourActive) return;
+        tourActive = false;
+        tourPlayIcon.classList.remove('hidden');
+        tourStopIcon.classList.add('hidden');
+        tourBtnLabel.textContent = 'Recorrido';
+        hideCaption();
+      }
+
+      tourBtn.addEventListener('click', () => (tourActive ? stopTour() : startTour()));
+
+      // Soplar / Encender velas
+      const blowBtn = document.getElementById('blowBtn');
+      const blowBtnLabel = document.getElementById('blowBtnLabel');
+      const wishToast = document.getElementById('wishToast');
+      let toastTimer = null;
+
+      function spawnFireworks() {
+        const palette = ['#f4d58d', '#f2a6b3', '#ffffff', '#7dd3fc', '#fde047'];
+        for (let b = 0; b < 5; b++) {
+          const bx = viewW * (0.2 + Math.random() * 0.6);
+          const by = viewH * (0.18 + Math.random() * 0.35);
+          for (let i = 0; i < 34; i++) {
+            const ang = (Math.PI * 2 * i) / 34 + Math.random() * 0.2;
+            const spd = 1.6 + Math.random() * 4.2;
+            fireworks.push({
+              x: bx, y: by,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
+              r: 1.5 + Math.random() * 2,
+              life: 1,
+              c: palette[Math.floor(Math.random() * palette.length)]
+            });
+          }
+        }
+      }
+
+      blowBtn.addEventListener('click', () => {
+        candlesLit = !candlesLit;
+        blowBtnLabel.textContent = candlesLit ? 'Soplar velas' : 'Encender velas';
+        if (!candlesLit) {
+          FLAME_POS.forEach(fp => {
+            for (let i = 0; i < 16; i++) {
+              smokeWisps.push({
+                x: fp.x + (Math.random() - 0.5) * 8,
+                y: fp.y - 6,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: -0.7 - Math.random() * 0.8,
+                r: 3 + Math.random() * 4,
+                life: 1
+              });
+            }
+          });
+          spawnFireworks();
+          wishToast.classList.remove('opacity-0', '-translate-y-2');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            wishToast.classList.add('opacity-0', '-translate-y-2');
+          }, 5200);
+        }
+      });
+
+      // Modal Carta y 20 razones
+      const dedicationModal = document.getElementById('dedicationModal');
+      const modalCard = document.getElementById('modalCard');
+      const reasonsGrid = document.getElementById('reasonsGrid');
+
+      TWENTY_REASONS.forEach((reason, idx) => {
+        const card = document.createElement('div');
+        card.className = 'reason-card';
+        card.innerHTML = `
+          <div class="reason-inner">
+            <div class="reason-face reason-front">
+              <span class="font-display text-lg text-gold">${idx + 1}</span>
+              <span class="text-[9px] uppercase tracking-widest text-subtle mt-1">Tocar</span>
+            </div>
+            <div class="reason-face reason-back">
+              <p class="text-[11px] leading-snug text-main">${reason}</p>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+        reasonsGrid.appendChild(card);
+      });
+
+      function openModal() {
+        dedicationModal.classList.remove('hidden');
+        dedicationModal.classList.add('flex');
+        requestAnimationFrame(() => {
+          dedicationModal.classList.remove('opacity-0');
+          modalCard.classList.remove('scale-95');
+        });
+      }
+
+      function closeModal() {
+        dedicationModal.classList.add('opacity-0');
+        modalCard.classList.add('scale-95');
+        setTimeout(() => {
+          dedicationModal.classList.add('hidden');
+          dedicationModal.classList.remove('flex');
+        }, 280);
+      }
+
+      document.getElementById('openModalBtn').addEventListener('click', openModal);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      dedicationModal.addEventListener('click', (e) => {
+        if (e.target === dedicationModal) closeModal();
+      });
+
+      document.querySelectorAll('.modal-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t === tab));
+          const isLetter = tab.dataset.tab === 'letter';
+          document.getElementById('tabLetter').classList.toggle('hidden', !isLetter);
+          document.getElementById('tabReasons').classList.toggle('hidden', isLetter);
+        });
+      });
+
+      // Botón Abrir tu regalo (inicia zoom en español y se aleja revelando el pastel)
+      document.getElementById('openGiftBtn').addEventListener('click', () => {
+        const intro = document.getElementById('introOverlay');
+        intro.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => intro.remove(), 1000);
+
+        document.getElementById('hudTop').classList.remove('opacity-0');
+        document.getElementById('hudBottom').classList.remove('opacity-0');
+        document.getElementById('mobileTitle').classList.remove('opacity-0');
+
+        started = true;
+        startMusic();
+
+        const base = getBaseFitZoom();
+        camera.x = CAKE_X;
+        camera.y = HERO_Y;
+        camera.zoom = Math.min(camera.maxZoom, base * 5.6);
+        camera.targetX = CAKE_X;
+        camera.targetY = HERO_Y;
+        camera.targetZoom = camera.zoom;
+
+        introAnim.active = true;
+        introAnim.startTime = performance.now();
+        showCaption("Feliz cumpleaños, Yoss · Te amo · Gracias por existir");
+      });
+
+      // 7. INTERACCIÓN MOUSE Y TÁCTIL (PAN, PINCH ZOOM, TOOLTIP)
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let camStartX = 0;
+      let camStartY = 0;
+      let pinchDist = 0;
+      let pinchZoomStart = 1;
+
+      function screenToWorld(sx, sy) {
+        return {
+          x: (sx - viewW / 2) / camera.zoom + camera.x,
+          y: (sy - viewH / 2) / camera.zoom + camera.y
+        };
+      }
+
+      function findWordAt(wx, wy) {
+        for (let i = 0; i < placedWords.length; i++) {
+          const w = placedWords[i];
+          if (wx >= w.x - 2 && wx <= w.x + w.w + 2 && wy >= w.y - w.h - 2 && wy <= w.y + 3) {
+            return w;
+          }
+        }
+        return null;
+      }
+
+      function showWordTooltip(word, clientX, clientY) {
+        if (!word) {
+          wordTooltip.classList.add('opacity-0');
+          return;
+        }
+        tooltipLang.textContent = word.lang;
+        tooltipText.textContent = word.text;
+        tooltipEs.textContent = `«${word.es}»`;
+        liveTicker.textContent = `${word.lang} · ${word.text}`;
+        liveTickerEs.textContent = `«${word.es}»`;
+
+        const left = Math.min(viewW - 220, Math.max(12, clientX + 14));
+        const top = Math.min(viewH - 90, Math.max(12, clientY - 62));
+        wordTooltip.style.left = `${left}px`;
+        wordTooltip.style.top = `${top}px`;
+        wordTooltip.classList.remove('opacity-0');
+      }
+
+      canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        stopTour();
+        introAnim.active = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        camStartX = camera.targetX;
+        camStartY = camera.targetY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) {
+          camera.targetX = camStartX - (e.clientX - dragStartX) / camera.zoom;
+          camera.targetY = camStartY - (e.clientY - dragStartY) / camera.zoom;
+          wordTooltip.classList.add('opacity-0');
+          return;
+        }
+        if (started) {
+          const wp = screenToWorld(e.clientX, e.clientY);
+          showWordTooltip(findWordAt(wp.x, wp.y), e.clientX, e.clientY);
+        }
+      });
+
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        stopTour();
+        introAnim.active = false;
+        const factor = e.deltaY < 0 ? 1.16 : 0.86;
+        camera.targetZoom = Math.max(camera.minZoom, Math.min(camera.maxZoom, camera.targetZoom * factor));
+      }, { passive: false });
+
+      canvas.addEventListener('touchstart', (e) => {
+        stopTour();
+        introAnim.active = false;
+        if (e.touches.length === 1) {
+          isDragging = true;
+          dragStartX = e.touches[0].clientX;
+          dragStartY = e.touches[0].clientY;
+          camStartX = camera.targetX;
+          camStartY = camera.targetY;
+          const wp = screenToWorld(dragStartX, dragStartY);
+          showWordTooltip(findWordAt(wp.x, wp.y), dragStartX, dragStartY);
+        } else if (e.touches.length === 2) {
+          isDragging = false;
+          pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          pinchZoomStart = camera.targetZoom;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (e.touches.length === 1 && isDragging) {
+          camera.targetX = camStartX - (e.touches[0].clientX - dragStartX) / camera.zoom;
+          camera.targetY = camStartY - (e.touches[0].clientY - dragStartY) / camera.zoom;
+        } else if (e.touches.length === 2 && pinchDist > 0) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          camera.targetZoom = Math.max(camera.minZoom, Math.min(camera.maxZoom, pinchZoomStart * (dist / pinchDist)));
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', () => {
+        isDragging = false;
+        pinchDist = 0;
+      });
+
+      function resize() {
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 3);
+        canvas.width = Math.floor(viewW * dpr);
+        canvas.height = Math.floor(viewH * dpr);
+        if (!started) {
+          const base = getBaseFitZoom();
+          camera.x = WORLD_W / 2;
+          camera.y = 485;
+          camera.zoom = base;
+          camera.targetX = camera.x;
+          camera.targetY = camera.y;
+          camera.targetZoom = base;
+        }
+      }
+      window.addEventListener('resize', resize);
+
+      // 8. BUCLE PRINCIPAL DE RENDERIZADO
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const t = now * 0.001;
+
+        // Animación inicial al abrir el regalo
+        if (introAnim.active) {
+          const elapsed = (now - introAnim.startTime) * 0.001;
+          if (elapsed > 2.5) {
+            camera.targetX = WORLD_W / 2;
+            camera.targetY = 485;
+            camera.targetZoom = getBaseFitZoom();
+            if (elapsed > 5.0) {
+              introAnim.active = false;
+              hideCaption();
+            }
+          }
+        }
+
+        // Recorrido automático
+        if (tourActive) {
+          let elapsed = (now - tourStartTime) * 0.001;
+          let acc = 0;
+          let activeStop = null;
+          for (let i = 0; i < TOUR_STOPS.length; i++) {
+            if (elapsed < acc + TOUR_STOPS[i].duration) {
+              activeStop = TOUR_STOPS[i];
+              break;
+            }
+            acc += TOUR_STOPS[i].duration;
+          }
+          if (activeStop) {
+            camera.targetX = activeStop.x;
+            camera.targetY = activeStop.y;
+            camera.targetZoom = Math.min(camera.maxZoom, getBaseFitZoom() * activeStop.zoomMult);
+            showCaption(activeStop.caption);
+          } else {
+            stopTour();
+          }
+        }
+
+        // Suavizado de cámara
+        const ease = tourActive || introAnim.active ? 0.045 : 0.12;
+        camera.x += (camera.targetX - camera.x) * ease;
+        camera.y += (camera.targetY - camera.y) * ease;
+        camera.zoom += (camera.targetZoom - camera.zoom) * ease;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Fondo (Día o Noche)
+        if (isDayMode) {
+          const sky = ctx.createLinearGradient(0, 0, 0, viewH);
+          sky.addColorStop(0, '#b8dcff');
+          sky.addColorStop(0.48, '#d4ecff');
+          sky.addColorStop(1, '#eef7ff');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, viewW, viewH);
+
+          // Nubes suaves
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.52)';
+          clouds.forEach(cl => {
+            const cx = ((cl.x + t * cl.speed) % 1.25 - 0.12) * viewW;
+            const cy = cl.y * viewH;
+            const s = cl.scale * 42;
+            ctx.beginPath();
+            ctx.arc(cx, cy, s, 0, Math.PI * 2);
+            ctx.arc(cx + s * 0.85, cy - s * 0.25, s * 0.8, 0, Math.PI * 2);
+            ctx.arc(cx + s * 1.6, cy, s * 0.72, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else {
+          const night = ctx.createRadialGradient(viewW * 0.5, viewH * 0.45, 40, viewW * 0.5, viewH * 0.45, Math.max(viewW, viewH) * 0.85);
+          night.addColorStop(0, '#0f152c');
+          night.addColorStop(1, '#070914');
+          ctx.fillStyle = night;
+          ctx.fillRect(0, 0, viewW, viewH);
+
+          // Estrellas parpadeantes
+          stars.forEach(st => {
+            const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+            ctx.fillStyle = `rgba(245, 247, 255, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(st.x * viewW, st.y * viewH, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Transformación de cámara del mundo
+        ctx.save();
+        ctx.translate(viewW / 2, viewH / 2);
+        ctx.scale(camera.zoom, camera.zoom);
+        ctx.translate(-camera.x, -camera.y);
+
+        // Fondos de gatitos
+        drawCatBackdrops(ctx);
+
+        // Renderizado de frases
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        let closestWord = null;
+        let closestDist = Infinity;
+
+        for (let i = 0; i < placedWords.length; i++) {
+          const w = placedWords[i];
+          ctx.font = w.font;
+          ctx.fillStyle = isDayMode ? w.dayColor : w.nightColor;
+          ctx.fillText(w.text, w.x, w.y);
+
+          if (camera.zoom >= 2.8) {
+            const dx = (w.x + w.w * 0.5) - camera.x;
+            const dy = w.y - camera.y;
+            const d = Math.hypot(dx, dy);
+            if (d < closestDist) {
+              closestDist = d;
+              closestWord = w;
+            }
+          }
+        }
+
+        if (closestWord && closestDist < 90 && !isDragging) {
+          liveTicker.textContent = `${closestWord.lang} · ${closestWord.text}`;
+          liveTickerEs.textContent = `«${closestWord.es}»`;
+        }
+
+        // Ojos, narices y bigotes de los gatitos
+        drawCatFeatures(ctx, WHITE_CAT_X, CAT_BASE_Y, 1, false, t);
+        drawCatFeatures(ctx, BLACK_CAT_X, CAT_BASE_Y, -1, true, t);
+
+        // Flamas de las velas "20"
+        if (candlesLit) {
+          FLAME_POS.forEach((fp, idx) => {
+            const flick = Math.sin(t * 13 + idx * 2.1) * 1.6;
+            const scale = 0.94 + Math.sin(t * 17 + idx) * 0.08;
+
+            const aura = ctx.createRadialGradient(fp.x, fp.y - 6, 2, fp.x, fp.y - 6, 52 * scale);
+            aura.addColorStop(0, isDayMode ? 'rgba(251, 191, 36, 0.55)' : 'rgba(255, 232, 163, 0.45)');
+            aura.addColorStop(0.5, 'rgba(232, 165, 85, 0.18)');
+            aura.addColorStop(1, 'rgba(232, 165, 85, 0)');
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            ctx.arc(fp.x, fp.y - 6, 52 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.moveTo(fp.x + flick, fp.y - 32 * scale);
+            ctx.bezierCurveTo(fp.x + 14, fp.y - 8, fp.x + 11, fp.y + 11, fp.x, fp.y + 11);
+            ctx.bezierCurveTo(fp.x - 11, fp.y + 11, fp.x - 14, fp.y - 8, fp.x + flick, fp.y - 32 * scale);
+            ctx.fill();
+
+            ctx.fillStyle = '#fff9e6';
+            ctx.beginPath();
+            ctx.ellipse(fp.x + flick * 0.3, fp.y - 2, 4.2, 9.5 * scale, 0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Humo al soplar velas
+        for (let i = smokeWisps.length - 1; i >= 0; i--) {
+          const s = smokeWisps[i];
+          s.x += s.vx + Math.sin(t * 4 + i) * 0.25;
+          s.y += s.vy;
+          s.r += 0.12;
+          s.life -= 0.014;
+          if (s.life <= 0) { smokeWisps.splice(i, 1); continue; }
+          ctx.fillStyle = isDayMode
+            ? `rgba(30, 75, 143, ${(s.life * 0.24).toFixed(3)})`
+            : `rgba(255, 243, 214, ${(s.life * 0.36).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        // Fuegos artificiales
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const f = fireworks[i];
+          f.x += f.vx;
+          f.y += f.vy;
+          f.vy += 0.075;
+          f.vx *= 0.985;
+          f.life -= 0.012;
+          if (f.life <= 0) { fireworks.splice(i, 1); continue; }
+          ctx.fillStyle = f.c;
+          ctx.globalAlpha = Math.min(1, f.life * 1.3);
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.restore();
+      }
+
+      // 9. INICIALIZACIÓN
+      window.onload = async () => {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (_) {}
+        }
+        initSky();
+        buildArtwork();
+        resize();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
